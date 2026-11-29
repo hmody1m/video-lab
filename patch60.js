@@ -1,0 +1,11 @@
+﻿const fs = require("fs");
+let p = "C:/film/src/scenes60.tsx";
+let s = fs.readFileSync(p, "utf8");
+s = s.replace('<BG name={cfg.bg ?? "dark"} blur={!!cfg.blur} t={t} />', '<BG name={cfg.bg ?? (cfg.pip ?? "dark")} blur={!!cfg.blur} t={t} />');
+s = s.replace('top: 210, width: 1300, height: 470', 'top: 430, width: 1300, height: 470');
+s = s.replace('top: 190, textAlign: "center"', 'top: 110, textAlign: "center"');
+s = s.replace('fontWeight: 700, fontSize: 260, lineHeight: 1', 'fontWeight: 700, fontSize: 220, lineHeight: 1');
+s = s.replace('{ pip: "geforce", label: "GeForce 256", blur: true, narY: 820 }', '{ pip: "geforce", label: "GeForce 256", blur: true, narY: 900 }');
+s = s.replace('{ pip: "h100", label: "AlexNet · 2012", blur: true, narY: 820 }', '{ pip: "h100", label: "AlexNet · 2012", blur: true, narY: 900 }');
+fs.writeFileSync(p, s);
+console.log("patched");

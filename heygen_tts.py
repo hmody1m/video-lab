@@ -1,0 +1,39 @@
+import os, json, urllib.request, subprocess, sys
+
+sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+key = os.environ["HEYGEN_OR_KEY"]
+OUT = r"C:\film\assets20h"
+os.makedirs(OUT, exist_ok=True)
+
+MODEL = "heygen/heygen-voice-1-turbo:free"
+VOICE = "gareth"
+
+SENTENCES = [
+    "هذي أغلى ثلاثين ثانية بالإعلانات: السوبر بول.",
+    "الثلاثين ثانية تكلف حوالي سبعة ملايين دولار.",
+    "يعني الثانية الواحدة بأكثر من ميتين وثلاثين ألف.",
+    "عشان هيك، كل كلمة محسوبة، وكل لقطة لها ثمن.",
+    "والشركات تدفع هذا المبلغ مرة وحدة بالسنة.",
+]
+
+def synth(i, text):
+    body = json.dumps({"model": MODEL, "input": text, "voice": VOICE, "response_format": "pcm"}).encode()
+    req = urllib.request.Request(
+        "https://openrouter.ai/api/v1/audio/speech",
+        data=body,
+        headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
+    )
+    data = urllib.request.urlopen(req, timeout=240).read()
+    pcm = os.path.join(OUT, f"s{i+1}.pcm")
+    open(pcm, "wb").write(data)
+    wav = os.path.join(OUT, f"s{i+1}.wav")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "s16le", "-ar", "44100", "-ac", "1", "-i", pcm, wav], check=True)
+    d = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", wav],
+                             capture_output=True, text=True).stdout.strip())
+    print(f"s{i+1}: {d:.2f}s")
+    return d
+
+total = 0
+for i, s in enumerate(SENTENCES):
+    total += synth(i, s)
+print("sum", round(total, 2))
