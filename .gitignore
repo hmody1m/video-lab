@@ -16,6 +16,13 @@ public/vo*.json
 ref/
 ref2/
 ref3/
+
+# v5 assets
+public/power/*.webp
+check_assets.jpg
+check_film.jpg
+docs/evidence/*_tmp*
+
 *.log
 *.tmp
 .Cache/
@@ -34,3 +41,9 @@ v5_*.png
 sheet*.jpg
 study/**/_frames/
 public/power/versailles_drone.webm
+
+# scratch renders / experiments
+*.png
+*.jpg
+!docs/**/*.jpg
+!public/**/*.jpg

@@ -1,37 +1,72 @@
-# Film Lab — 48 Laws / NVIDIA / Short Explainers
+# video-lab — مختبر الفيديو العربي
 
-مختبر فيديو بـ Remotion (4.0.543) يبني مقاطع عربية بأسلوب «Voiceover with Relevant B-Roll».
+فيديوهات وثائقية قصيرة بـ Remotion، بأسلوب مبني على **دراسة قياسية** لقناة Kasem (2.1M مشاهدة).
 
-## الهوية
-- نص التعليق في منتصف الشاشة، والتواريخ ذهبية بالوسط.
-- ممنوع أي عنصر في الزوايا (لا ليبل، لا لوقو).
-- b-roll حقيقي يوضّح كل جملة، مع دفع/بان بطيء.
-- صوت HeyGen (Lucian) عبر OpenRouter، بلا موسيقى، مؤثرات على المعنى.
+**الإصدار الحالي:** v5 — «48 قانون للقوة» · 175 ثانية · 1080p60 · 52 مشهداً
 
-## التركيبات
-| Composition | المدة | الموضوع |
-|---|---|---|
-| `Film180` | 175ث | 48 قانوناً للقوة — 3 قوانين مع قصص |
-| `Film60v3` | 60ث | صعود نيفيديا (نسخة v3) |
-| `Film48v2` | 60ث | 48 قانون — نسخة مختصرة |
-| `Film30` | 30ث | نيفيديا بأسلوب وثائقي ورقي |
-| `Film20` | 20ث | أغلى 30 ثانية (سوبر بول) |
-| `Film` | 56ث | ليش الرجعة أسرع (طيران) |
+---
 
-## التشغيل
-```
+## ابدأ
+
+```bash
 npm install
+
+# معاينة
 npx remotion studio
-npx remotion render Film180 out.mp4 --crf=20 --concurrency=8
+
+# رندر
+npx remotion render Film180v5 out.mp4 --crf=20 --concurrency=6
+
+# صوت
+ffmpeg -i out.mp4 -i public/vo180.wav -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac \
+  -b:a 192k -af "loudnorm=I=-17:TP=-1.5" -shortest final.mp4
 ```
 
-الصوت (`public/vo*.wav`) غير مرفوع (مولّد بسكربتات `assemble*.py` من `assets*/`)، وكذلك الرندرات النهائية.
+**إن لم يفتح الفيديو على Windows** (Remotion يخرج `yuvj420p` أحياناً):
+```bash
+ffmpeg -i final.mp4 -c:v libx264 -crf 20 -pix_fmt yuv420p \
+  -vf "scale=in_range=full:out_range=tv" -c:a aac -b:a 192k out.mp4
+```
 
-## البحث والدراسات
-- `C:\film\ref3\study.md` — دراسة مرجع KASEM (48 قانوناً).
-- `C:\film\research\*.md` — مراجعات أدبيات (احتفاظ، مونتاج، سرد، عربي).
-- `C:\film\power\content-research.md` — قواعد المحتوى الذكي.
-- `C:\film\power\monitor-*.md` — نقد وكيل المراقبة.
+---
 
-## الأصول
-صور من Wikimedia Commons (رخصة حرة) — التفاصيل في `public/power/SOURCES` إن وجد، و`public/nv2/SOURCES.md`.
+## الوثائق
+
+| الملف | المحتوى |
+|---|---|
+| **[HANDOFF.md](HANDOFF.md)** | **اقرأ هذا أولاً** — كل ما تحتاجه لبناء فيديو |
+| [docs/STUDY-FULL.md](docs/STUDY-FULL.md) | الدراسة الكاملة (25 قسماً) |
+| [docs/MATCH-RULES.md](docs/MATCH-RULES.md) | قواعد مطابقة الصورة للكلام |
+| [docs/ref11-template.md](docs/ref11-template.md) | قالب إنتاج 180 ثانية |
+| [docs/ASSETS.md](docs/ASSETS.md) | جرد الأصول مع الترخيص |
+
+---
+
+## المبادئ الخمسة
+
+1. **الصورة تشرح الكلمة** — اسم الشخص → صورته حصراً.
+2. **الصورة تتغير كل ~3.3 ثانية** — الجملة تحمل 2–3 صور.
+3. **البورتريهات كاملة** — `contain` لا `cover`.
+4. **النص وسط الشاشة** — أبيض + أحمر فقط.
+5. **افحص كل أصل بالعين قبل الرندر** — `scripts/check_assets.py`.
+
+---
+
+## الأدوات
+
+```bash
+python scripts/check_assets.py src/Film180v5.tsx   # شيت أصول قبل الرندر
+python scripts/qa_film.py out/final.mp4            # شيت إطارات بعد الرندر
+python scripts/fetch_coverr.py                     # لقطات سينمائية مجانية
+python scripts/fetch_archive.py                    # أرشيف ملك عام
+python scripts/fetch_stills.py                     # صور Commons
+python scripts/profile_reference.py <video>        # بروفايل بصري لمرجع
+python scripts/pair_reference.py <id>              # ربط نص↔صورة لمرجع
+```
+
+---
+
+## الترخيص
+
+Coverr Free License · Internet Archive (Public Domain) · Wikimedia Commons (PD/CC).
+كل أصل موثّق في `public/*/manifest.json`.
