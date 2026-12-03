@@ -2,7 +2,7 @@
 
 فيديوهات وثائقية قصيرة بـ Remotion، بأسلوب مبني على **دراسة قياسية** لقناة Kasem (2.1M مشاهدة).
 
-**الإصدار الحالي:** v5 — «48 قانون للقوة» · 175 ثانية · 1080p60 · 52 مشهداً
+**الإصدار الحالي:** v5.1 — «48 قانون للقوة» · 175 ثانية · 1080p60 · 52 مشهداً
 
 ---
 
@@ -35,6 +35,7 @@ ffmpeg -i final.mp4 -c:v libx264 -crf 20 -pix_fmt yuv420p \
 | الملف | المحتوى |
 |---|---|
 | **[HANDOFF.md](HANDOFF.md)** | **اقرأ هذا أولاً** — كل ما تحتاجه لبناء فيديو |
+| **[docs/ASSET-PROTOCOL.md](docs/ASSET-PROTOCOL.md)** | **إلزامي** — كيف تبحث عن الصورة الصحيحة |
 | [docs/STUDY-FULL.md](docs/STUDY-FULL.md) | الدراسة الكاملة (25 قسماً) |
 | [docs/MATCH-RULES.md](docs/MATCH-RULES.md) | قواعد مطابقة الصورة للكلام |
 | [docs/ref11-template.md](docs/ref11-template.md) | قالب إنتاج 180 ثانية |
@@ -42,19 +43,22 @@ ffmpeg -i final.mp4 -c:v libx264 -crf 20 -pix_fmt yuv420p \
 
 ---
 
-## المبادئ الخمسة
+## المبادئ السبعة
 
 1. **الصورة تشرح الكلمة** — اسم الشخص → صورته حصراً.
 2. **الصورة تتغير كل ~3.3 ثانية** — الجملة تحمل 2–3 صور.
 3. **البورتريهات كاملة** — `contain` لا `cover`.
 4. **النص وسط الشاشة** — أبيض + أحمر فقط.
 5. **افحص كل أصل بالعين قبل الرندر** — `scripts/check_assets.py`.
+6. **كل صورة تحتاج جملة دفاعية** — `docs/asset-map.csv` + `scripts/check_match.py`.
+7. **الكرت النصي يقطع حاد** — لا fade in على النص.
 
 ---
 
 ## الأدوات
 
 ```bash
+python scripts/check_match.py                      # يفرض بروتوكول المطابقة (يفشل الرندر)
 python scripts/check_assets.py src/Film180v5.tsx   # شيت أصول قبل الرندر
 python scripts/qa_film.py out/final.mp4            # شيت إطارات بعد الرندر
 python scripts/fetch_coverr.py                     # لقطات سينمائية مجانية

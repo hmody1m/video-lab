@@ -28,6 +28,8 @@ type Shot = {
   from: number; to: number; kind: Kind; src?: string; start?: number;
   text?: React.ReactNode; size?: number; bright?: number; panX?: number;
   zoomFrom?: number; zoomTo?: number;
+  /** Picture fade-in in seconds. 0 = hard cut. Default 0.35. */
+  fadeIn?: number;
 };
 
 /* Every portrait here is displayed with objectFit:contain (never cropped). */
@@ -53,7 +55,9 @@ const Card: React.FC<{ s: Shot; t: number; dur: number }> = ({ s, t, dur }) => (
       transform: "translateY(-50%)", textAlign: "center", direction: "rtl",
       fontFamily: F.ar, fontWeight: 800, fontSize: s.size ?? 84, lineHeight: 1.35,
       color: WHITE, textShadow: "0 10px 50px rgba(0,0,0,.9)",
-      opacity: Math.max(0.3, E(t, 0.3, 0.85)) * (1 - E(t, Math.max(0.6, dur - 0.4), dur)),
+      // Text cards CUT in — no fade. A fade makes the words arrive late and
+      // reads as a stutter to the viewer. Only the final 0.25s fades out.
+      opacity: 1 - E(t, Math.max(0.5, dur - 0.25), dur),
     }}>{s.text}</div>
   </AbsoluteFill>
 );
@@ -71,7 +75,7 @@ const Picture: React.FC<{ s: Shot; t: number; dur: number }> = ({ s, t, dur }) =
     filter: grade,
   };
   return (
-    <AbsoluteFill style={{ backgroundColor: "#03040A", overflow: "hidden", opacity: Math.max(0.25, E(t, 0, 0.35)) }}>
+    <AbsoluteFill style={{ backgroundColor: "#03040A", overflow: "hidden", opacity: s.fadeIn === 0 ? 1 : Math.max(0.25, E(t, 0, s.fadeIn ?? 0.35)) }}>
       {portrait && (
         <AbsoluteFill style={{ background: "radial-gradient(ellipse 58% 82% at 50% 50%, rgba(46,38,28,.60), rgba(3,4,10,1) 88%)" }} />
       )}
@@ -132,7 +136,7 @@ const SHOTS: Shot[] = [
   { from: 8.0, to: 12.119, kind: "video", src: "clips/writing.mp4", start: 0.4, bright: 0.8 },          // screenwriter writing
 
   // s2 — same patterns: Rome → Napoleon → today
-  { from: 12.119, to: 14.6, kind: "image", src: "paint/forum_ruins_crop.jpg", bright: 0.8, panX: 8 },  // Rome
+  { from: 12.119, to: 14.6, kind: "image", src: "power/rome_forum_east.jpg", bright: 0.8, panX: 8 },  // Rome: the Forum looking east
   { from: 14.6, to: 16.6, kind: "image", src: "power/napoleon_portrait.jpg", bright: 0.82 },            // Napoleon
   { from: 16.6, to: 19.452, kind: "video", src: "clips/window_light.mp4", start: 0.4, bright: 0.85 },  // today
 
@@ -204,7 +208,7 @@ const SHOTS: Shot[] = [
   { from: 114.6, to: 117.0, kind: "image", src: "paint/carthage_ruins_paint.jpg", bright: 0.8 },                    // desolation
 
   // s19 — Rome did not wait
-  { from: 117.0, to: 119.5, kind: "image", src: "paint/forum_ruins_crop.jpg", bright: 0.82, panX: -8 },   // Rome's forum
+  { from: 117.0, to: 119.5, kind: "image", src: "power/rome_colosseum.jpg", bright: 0.82, panX: -8 },   // Rome standing: the Colosseum
   { from: 119.5, to: 125.306, kind: "image", src: "power/carthage.jpg", bright: 0.62, zoomFrom: 1.04, zoomTo: 1.12 },  // ruins today
 
   // s20 — LAW 34
@@ -230,9 +234,9 @@ const SHOTS: Shot[] = [
   { from: 155.264, to: 158.095, kind: "card", size: 72, text: <>ثلاث قصص.<br />ثلاثة <span style={{ color: RED }}>أثمان</span>.</> },
 
   // s26 — the laws never changed
-  { from: 158.095, to: 162.0, kind: "image", src: "paint/forum_ruins_crop.jpg", bright: 0.78, panX: 10 },
+  { from: 158.095, to: 162.0, kind: "image", src: "power/rome_saturn.jpg", bright: 0.78, panX: 10 },
   { from: 162.0, to: 166.0, kind: "video", src: "clips/drone_city.mp4", start: 0.3, bright: 0.8 },
-  { from: 166.0, to: 168.5, kind: "image", src: "paint/forum_ruins_crop.jpg", bright: 0.80, zoomFrom: 1.04, zoomTo: 1.12 },  // the same ruins, still standing
+  { from: 166.0, to: 168.5, kind: "image", src: "paint/forum_ruins_crop.jpg", bright: 0.80, zoomFrom: 1.04, zoomTo: 1.12 },  // the Forum again, closing the loop
 
   { from: 168.5, to: 172.0, kind: "card", size: 68, text: <>اللي يعرفها <span style={{ color: WHITE }}>بيعيش</span>…<br />واللي يتجاهلها <span style={{ color: RED }}>بيدفع</span>.</> },
   { from: 172.0, to: TOTAL, kind: "black" },

@@ -1,0 +1,54 @@
+time,sentence,entity,asset,tier,source_url,reason
+0.0,كتاب 48 قانوناً,title,[card],1,,"opening title card, no image needed"
+3.0,غرين يقرأ تاريخ البشرية,history,archive/us_old_map_ny.jpg,1,commons.wikimedia.org/wiki/File:1860_NYC_map,an 1860 map of New York stands for the history he is reading
+8.0,غرين يقرأ تاريخ البشرية,writing,clips/writing.mp4,1,coverr.co,hand writing in a notebook: the screenwriter at work
+12.119,nفس الأساليب من روما,Ancient Rome,power/rome_forum_east.jpg,1,commons.wikimedia.org,"Roman Forum panorama looking east: the city the line names, before its fall"
+14.6,نفس الأساليب لنابليون,Napoleon,power/napoleon_portrait.jpg,1,commons.wikimedia.org,"Napoleon portrait by Delaroche, the man himself"
+16.6,نفس الأساليب لليوم,today,clips/window_light.mp4,1,coverr.co,modern city intersection at night: the present day
+19.452,ثمانية وأربعون قانوناً,number 48,[card],1,,numeric card
+23.847,ثلاثة قوانين ثلاث قصص,number 3,[card],1,,numeric card
+29.264,لأنهم ما شافوا القانون,unseen threat,clips/smoke.mp4,1,coverr.co,smoke rolling in: danger before it is noticed
+34.0,لأنهم ما شافوا القانون,disaster,clips/fire_berkeley_1923.mp4,1,archive.org/details/0208_Pathe_Newsreel_Berkeley_Fire_1923,Pathe newsreel of the Berkeley fire: real historical disaster footage
+38.625,القانون الأول,law text,[card],1,,law card
+42.382,الناس تخاف من فوقك,hierarchy,library/court.jpg,1,commons.wikimedia.org,a crowded court: ranks and the superior above them
+47.179,1661 فوكيه,date,[card],1,,date card
+50.0,1661 فوكيه,Fouquet,power/fouquet.jpg,1,commons.wikimedia.org,portrait of Nicolas Fouquet himself
+53.0,قصر فوكيه أفخم من الملك,his palace,power/vaux.jpg,1,commons.wikimedia.org/wiki/File:Vaux-le-Vicomte,"Vaux-le-Vicomte photographed head-on: HIS palace, not the king's"
+55.0,قصر فوكيه أفخم من الملك,palace grounds,clips/cathedral.mp4,1,coverr.co,a palace facade moving: scale of the estate
+57.321,سبع أطباق طعام,food,library/feast.jpg,1,commons.wikimedia.org,a banquet table with platters: the seven courses
+61.3,موسيقى أُلفت للملك,music,paint/orchestra.jpg,1,commons.wikimedia.org,musicians playing period instruments
+63.3,حدائق مرتبة,gardens,power/vaux_gardens.jpg,1,commons.wikimedia.org,geometric parterre gardens of the estate
+64.8,ألعاب نارية,fireworks,power/fireworks_modern.jpg,1,commons.wikimedia.org,fireworks over the Versailles gardens at night
+66.133,الملك ضيف الشرف,banquet hall,power/hall_mirrors.jpg,1,commons.wikimedia.org/wiki/File:Chateau_Versailles_Galerie_des_Glaces,Hall of Mirrors interior: a royal banquet setting
+69.4,الملك ضيف الشرف,candlelight,clips/candle.mp4,1,coverr.co,church candles in a dark hall: evening banquet light
+71.342,الملك أمر بالقبض,arrest,paint/arrest.jpg,1,commons.wikimedia.org,a painting of a man arrested before a crowd
+74.0,الملك أمر بالقبض,the king,power/louis14.jpg,1,commons.wikimedia.org,Rigaud portrait of Louis XIV: the king who gave the order
+76.584,عشرين سنة انفرادي,prison,paint/prison_piranesi.jpg,1,commons.wikimedia.org,Piranesi prison engraving: solitary confinement
+79.233,فولتير قال,Voltaire,paint/voltaire.jpg,1,commons.wikimedia.org,portrait of Voltaire himself
+84.0,بدأ على قمة العالم,rise and fall,[card],1,,quote card
+89.476,القانون الخامس عشر,law text,[card],1,,law card
+93.326,العدو اللي ينجو يرجع,returning army,library/army.jpg,1,commons.wikimedia.org,an army lined up: the enemy that comes back
+97.942,146 قبل الميلاد,date,[card],1,,date card
+100.6,قرطاج المدينة,Ancient Carthage,power/carthage_byrsa.jpg,1,commons.wikimedia.org,the Byrsa hill of Carthage: the city itself
+102.8,قرطاج المدينة,map,library/carthage_map.jpg,1,commons.wikimedia.org,a map of ancient Carthage
+104.601,كاتو الكبير,Cato,library/cato_rot.jpg,1,commons.wikimedia.org,"bust of Cato the Younger, correctly oriented"
+109.763,سكيبيو دخلها,Scipio,power/scipio.jpg,1,commons.wikimedia.org,painting of Scipio Africanus
+111.8,سوّاها بالأرض,burning,clips/fire_lumber.mp4,1,archive.org/details/Pa2119Lumber,real lumber-yard fire footage: a city burning
+114.6,ما ترك معبداً ولا اسماً,desolation,paint/carthage_ruins_paint.jpg,1,commons.wikimedia.org,Carthage ruins painting: what was left
+117.0,روما ما انتظرت,Rome,power/rome_colosseum.jpg,1,commons.wikimedia.org,the Colosseum from the Forum: Rome still standing after Carthage fell
+119.5,روما ما انتظرت,Carthage today,power/carthage.jpg,1,commons.wikimedia.org,the ruins of Carthage as they stand now
+125.306,القانون الرابع والثلاثون,law text,[card],1,,law card
+129.922,وقفتك صوتك طريقتك,presence,power/hall_mirrors.jpg,1,commons.wikimedia.org,a hall built for presence: posture and bearing
+133.0,وقفتك صوتك طريقتك,bearing,clips/statue.mp4,1,coverr.co,a stone figure holding its pose
+137.94,1804 نابليون,date,[card],1,,date card
+140.4,نابليون في نوتردام,Notre-Dame,paint/notredame_in.jpg,1,commons.wikimedia.org,interior of Notre-Dame: where the coronation happened
+142.4,البابا بيوس السابع, Pius VII,paint/pope.jpg,1,commons.wikimedia.org,portrait of a seated pope in red
+144.639,رفع التاج بيده,Napoleon,power/napoleon_portrait.jpg,1,commons.wikimedia.org,Napoleon portrait: the man raising the crown
+147.2,رفع التاج بيده,the crown,power/crown.jpg,1,commons.wikimedia.org,engraving of imperial crowns
+149.847,لوحة ديفيد,David's painting,power/napoleon.jpg,1,commons.wikimedia.org,David's Coronation of Napoleon: the painting itself
+155.264,ثلاث قصص ثلاثة أثمان,number 3,[card],1,,numeric card
+158.095,القوانين ما تغيّرت,laws endure,power/rome_saturn.jpg,1,commons.wikimedia.org,the Temple of Saturn still upright: what survives two thousand years
+162.0,القوانين ما تغيّرت,today,clips/drone_city.mp4,1,coverr.co,a modern city from the air: two thousand years later
+166.0,القوانين ما تغيّرت,endure,paint/forum_ruins_crop.jpg,1,commons.wikimedia.org,the Forum engraving returns: closing the loop opened at 12s
+168.5,اللي يعرفها بيعيش,closing,[card],1,,closing card
+172.0,end credits,credits,[black],1,,black tail
