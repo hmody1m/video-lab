@@ -13,6 +13,7 @@ import { Film180v2, DURATION180V2 } from "./Film180v2";
 import { Film180v3, DURATION180V3 } from "./Film180v3";
 import { Film180v4, DURATION180V4 } from "./Film180v4";
 import { Film180v5, DURATION180V5 } from "./Film180v5";
+import { Film120, DURATION120 } from "./Film120";
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -28,6 +29,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Film180v2" component={Film180v2} durationInFrames={DURATION180V2} fps={60} width={1920} height={1080} />
     <Composition id="Film180v3" component={Film180v3} durationInFrames={DURATION180V3} fps={60} width={1920} height={1080} />
     <Composition id="Film180v4" component={Film180v4} durationInFrames={DURATION180V4} fps={60} width={1920} height={1080} />
-    <Composition id="Film180v5" component={Film180v5} durationInFrames={DURATION180V5} fps={60} width={1920} height={1080} />
+    <Composition id="Film180v5" component={Film180v5} defaultProps={{ lang: "ar" }} durationInFrames={DURATION180V5} fps={60} width={1920} height={1080} />
+    <Composition id="Film120" component={Film120} defaultProps={{ lang: "ar" }} durationInFrames={DURATION120} fps={60} width={1920} height={1080} />
   </>
 );

@@ -6,6 +6,8 @@ import {
 import "./fonts.css";
 import vo from "./vo180.json";
 import { F } from "./theme";
+import { norm, font, dir as textDir, pick } from "./i18n";
+import { T180, T180_MISC } from "./texts";
 
 const TOTAL = (vo as any).total as number;
 const RED = "#E01B1B";
@@ -26,7 +28,7 @@ type Kind = "video" | "image" | "card" | "black";
 
 type Shot = {
   from: number; to: number; kind: Kind; src?: string; start?: number;
-  text?: React.ReactNode; size?: number; bright?: number; panX?: number;
+  text?: React.ReactNode | ((lang: string) => React.ReactNode); size?: number; bright?: number; panX?: number;
   zoomFrom?: number; zoomTo?: number;
   /** Picture fade-in in seconds. 0 = hard cut. Default 0.35. */
   fadeIn?: number;
@@ -48,17 +50,17 @@ const PORTRAITS = new Set([
   "power/fireworks_modern.jpg",
 ]);
 
-const Card: React.FC<{ s: Shot; t: number; dur: number }> = ({ s, t, dur }) => (
+const Card: React.FC<{ s: Shot; t: number; dur: number; lang: string }> = ({ s, t, dur, lang }) => (
   <AbsoluteFill style={{ backgroundColor: "#000", justifyContent: "center", alignItems: "center" }}>
     <div style={{
       position: "absolute", left: 120, right: 120, top: "50%",
-      transform: "translateY(-50%)", textAlign: "center", direction: "rtl",
-      fontFamily: F.ar, fontWeight: 800, fontSize: s.size ?? 84, lineHeight: 1.35,
+      transform: "translateY(-50%)", textAlign: "center", direction: textDir(lang),
+      fontFamily: font(lang), fontWeight: 800, fontSize: s.size ?? 84, lineHeight: 1.35,
       color: WHITE, textShadow: "0 10px 50px rgba(0,0,0,.9)",
       // Text cards CUT in — no fade. A fade makes the words arrive late and
       // reads as a stutter to the viewer. Only the final 0.25s fades out.
       opacity: 1 - E(t, Math.max(0.5, dur - 0.25), dur),
-    }}>{s.text}</div>
+    }}>{typeof s.text === "function" ? (s.text as any)(lang) : s.text}</div>
   </AbsoluteFill>
 );
 
@@ -90,11 +92,11 @@ const Picture: React.FC<{ s: Shot; t: number; dur: number }> = ({ s, t, dur }) =
   );
 };
 
-const ShotView: React.FC<{ s: Shot }> = ({ s }) => {
+const ShotView: React.FC<{ s: Shot; lang: string }> = ({ s, lang }) => {
   const f = useCurrentFrame();
   const dur = s.to - s.from;
   const t = f / 60;
-  if (s.kind === "card") return <Card s={s} t={t} dur={dur} />;
+  if (s.kind === "card") return <Card s={s} t={t} dur={dur} lang={lang} />;
   if (s.kind === "black") return <AbsoluteFill style={{ backgroundColor: "#000" }} />;
   return <Picture s={s} t={t} dur={dur} />;
 };
@@ -128,8 +130,8 @@ const ShotView: React.FC<{ s: Shot }> = ({ s }) => {
    s25 155.264 three stories, three prices
    s26 158.095 laws never changed
 --------------------------------------------------------------------------- */
-const SHOTS: Shot[] = [
-  { from: 0, to: 3.0, kind: "card", size: 60, text: <>كتاب <span style={{ color: RED }}>48 قانونًا</span> للقوة</> },
+const shots = (lang: string): Shot[] => [
+  { from: 0, to: 3.0, kind: "card", size: 60, text: (lang: string) => <>{pick(T180.book, lang)}</> },
 
   // s1 — 1998, Greene in Hollywood, reading history
   { from: 3.0, to: 8.0, kind: "image", src: "archive/us_old_map_ny.jpg", bright: 0.72, panX: 10 },      // map = history
@@ -141,17 +143,17 @@ const SHOTS: Shot[] = [
   { from: 16.6, to: 19.452, kind: "video", src: "clips/window_light.mp4", start: 0.4, bright: 0.85 },  // today
 
   // s3 — 48 laws
-  { from: 19.452, to: 23.847, kind: "card", size: 92, text: <>ثمانية وأربعون <span style={{ color: RED }}>قانونًا</span></> },
+  { from: 19.452, to: 23.847, kind: "card", size: 92, text: (lang: string) => <>{pick(T180.laws48, lang)}</> },
 
   // s4 — three laws, three stories, they paid the price
-  { from: 23.847, to: 29.264, kind: "card", size: 76, text: <>ثلاثة قوانين. ثلاث قصص.<br />دفع أصحابها <span style={{ color: RED }}>الثمن</span>.</> },
+  { from: 23.847, to: 29.264, kind: "card", size: 76, text: (lang: string) => <>{pick(T180.three_stories, lang)}<br />{pick(T180.paid_price, lang)}</> },
 
   // s5 — because they did not see it coming
   { from: 29.264, to: 34.0, kind: "video", src: "clips/smoke.mp4", start: 0.3, bright: 0.75 },          // smoke = threat unseen
   { from: 34.0, to: 38.625, kind: "video", src: "clips/fire_berkeley_1923.mp4", start: 0.5, bright: 0.9 },
 
   // s6 — LAW 1
-  { from: 38.625, to: 42.382, kind: "card", size: 60, text: <>القانون الأول<br /><span style={{ fontSize: 76 }}>لا تتجاوز <span style={{ color: RED, borderBottom: `6px solid ${RED}`, paddingBottom: 6 }}>سيدك</span></span></> },
+  { from: 38.625, to: 42.382, kind: "card", size: 60, text: (lang: string) => <>{pick(T180.law1, lang)}<br /><span style={{ fontSize: 76 }}>{pick(T180.law1_body, lang)}</span></> },
 
   // s7 — people fear the one above them
   { from: 42.382, to: 47.179, kind: "image", src: "library/court.jpg", bright: 0.75, panX: 6 },         // court / hierarchy
@@ -181,10 +183,10 @@ const SHOTS: Shot[] = [
 
   // s13 — Voltaire
   { from: 79.233, to: 84.0, kind: "image", src: "paint/voltaire.jpg", bright: 0.85 },
-  { from: 84.0, to: 89.476, kind: "card", size: 64, text: <>بدأ على <span style={{ color: WHITE }}>قمة العالم</span>،<br />وانتهى في <span style={{ color: RED }}>القاع</span>.</> },
+  { from: 84.0, to: 89.476, kind: "card", size: 64, text: (lang: string) => <>{pick(T180.peak_fall, lang)}</> },
 
   // s14 — LAW 15
-  { from: 89.476, to: 93.326, kind: "card", size: 60, text: <>القانون الخامس عشر<br /><span style={{ fontSize: 76 }}>اسحق عدوك <span style={{ color: RED, borderBottom: `6px solid ${RED}`, paddingBottom: 6 }}>تمامًا</span></span></> },
+  { from: 89.476, to: 93.326, kind: "card", size: 60, text: (lang: string) => <>{pick(T180.law15, lang)}<br /><span style={{ fontSize: 76 }}>{pick(T180.law15_body, lang)}</span></> },
 
   // s15 — the enemy that survives returns
   { from: 93.326, to: 97.942, kind: "image", src: "library/army.jpg", bright: 0.78, panX: 8 },            // army returning
@@ -212,7 +214,7 @@ const SHOTS: Shot[] = [
   { from: 119.5, to: 125.306, kind: "image", src: "power/carthage.jpg", bright: 0.62, zoomFrom: 1.04, zoomTo: 1.12 },  // ruins today
 
   // s20 — LAW 34
-  { from: 125.306, to: 129.922, kind: "card", size: 60, text: <>القانون الرابع والثلاثون<br /><span style={{ fontSize: 76 }}>كن <span style={{ color: RED, borderBottom: `6px solid ${RED}`, paddingBottom: 6 }}>ملكًا</span> على طريقتك</span></> },
+  { from: 125.306, to: 129.922, kind: "card", size: 60, text: (lang: string) => <>{pick(T180.law34, lang)}<br /><span style={{ fontSize: 76 }}>{pick(T180.law34_body, lang)}</span></> },
 
   // s21 — people respect whoever treats himself like a king: posture, voice, manner
   { from: 129.922, to: 133.0, kind: "image", src: "power/hall_mirrors.jpg", bright: 0.78, zoomFrom: 1.02, zoomTo: 1.08 },  // a room built for presence
@@ -231,24 +233,24 @@ const SHOTS: Shot[] = [
   { from: 149.847, to: 155.264, kind: "image", src: "power/napoleon.jpg", bright: 0.78, zoomFrom: 1.02, zoomTo: 1.10 },  // coronation painting
 
   // s25 — three stories, three prices
-  { from: 155.264, to: 158.095, kind: "card", size: 72, text: <>ثلاث قصص.<br />ثلاثة <span style={{ color: RED }}>أثمان</span>.</> },
+  { from: 155.264, to: 158.095, kind: "card", size: 72, text: (lang: string) => <>{pick(T180.three_prices, lang)}</> },
 
   // s26 — the laws never changed
   { from: 158.095, to: 162.0, kind: "image", src: "power/rome_saturn.jpg", bright: 0.78, panX: 10 },
   { from: 162.0, to: 166.0, kind: "video", src: "clips/drone_city.mp4", start: 0.3, bright: 0.8 },
   { from: 166.0, to: 168.5, kind: "image", src: "paint/forum_ruins_crop.jpg", bright: 0.80, zoomFrom: 1.04, zoomTo: 1.12 },  // the Forum again, closing the loop
 
-  { from: 168.5, to: 172.0, kind: "card", size: 68, text: <>اللي يعرفها <span style={{ color: WHITE }}>بيعيش</span>…<br />واللي يتجاهلها <span style={{ color: RED }}>بيدفع</span>.</> },
+  { from: 168.5, to: 172.0, kind: "card", size: 68, text: (lang: string) => <>{pick(T180.laws_unchanged, lang)}</> },
   { from: 172.0, to: TOTAL, kind: "black" },
 ];
 
-export const Film180v5: React.FC = () => (
+export const Film180v5: React.FC<{ lang?: string }> = ({ lang = "ar" }) => (
   <AbsoluteFill style={{ backgroundColor: "#000" }}>
-    {SHOTS.map((s, i) => (
+    {shots(lang).map((s, i) => (
       <Sequence key={i} from={Math.round(s.from * 60)}
         durationInFrames={Math.max(1, Math.round((s.to - s.from) * 60))}
         name={`v5_${i}_${s.kind}`}>
-        <ShotView s={s} />
+        <ShotView s={s} lang={lang} />
       </Sequence>
     ))}
     <Audio src={staticFile("vo180.wav")} />
