@@ -127,40 +127,56 @@ docs/                ← الدراسة كاملة
 
 ## 7) كيف تضيف فيلماً جديداً
 
-### المرحلة 1: السكربت
-1. اقرأ `docs/MATCH-RULES.md` §7 (جدول المطابقة التنفيذي).
-2. اكتب 26–30 جملة. كل جملة لها كيان ملموس أو فعل بصري.
-3. أدخل «لكن» 6–8 مرات (انقلاب كل 60–90ث).
-4. اقتباس واحد على الأقل من شخصية معروفة.
+> **الطريقة الحالية (v6):** ما تكتب React. تكتب `plan.json` والمحرّك يرسم.
+> **اقرأ `workspace/WORKSPACE.md` أولاً — هو العقد الكامل.**
+> هذا القسم ملخّص سريع فقط.
 
-### المرحلة 2: الصوت
 ```bash
-python scripts/build_voice.py    # HeyGen عبر OpenRouter
-```
-أو استخدم HeyGen API مباشرة. المخرجات: `assets180/s1..s26.wav` + `vo180.json`.
+# ① الخطة — اتبع workspace/PROMPTS/01-idea.md إلى 04-visuals.md
+#    المخرج: plans/myfilm.json
 
-### المرحلة 3: الأصول
-```bash
-python scripts/fetch_coverr.py     # لقطات سينمائية مجانية
-python scripts/fetch_archive.py    # أرشيف Internet Archive (ملك عام)
-python scripts/fetch_stills.py     # صور Commons
-```
-**ثم افحصها بالعين قبل الاستخدام.**
+# ② الفحص — إلزامي، يفشل الرندر إن لم يمر
+python scripts/check_plan.py plans/myfilm.json --timing workspace/work/03-timing.json
 
-### المرحلة 4: المطابقة
-لكل جملة: استخرج الكيانات → اختر صورة لكل كيان → سجّلها في جدول.
+# ③ الصوت الكامل — راوٍ + موسيقى + whoosh، مطبَّع لـ −17 LUFS
+python scripts/build_audio.py plans/myfilm.json --out public/mix_myfilm.wav
 
-### المرحلة 5: البناء
-```tsx
-const SHOTS: Shot[] = [
-  { from: 3.0, to: 8.0, kind: "image", src: "archive/xxx.jpg", bright: 0.8 },
-  { from: 8.0, to: 12.1, kind: "video", src: "clips/yyy.mp4", start: 0.4 },
-  { from: 12.1, to: 16.0, kind: "card", size: 84, text: <>…</> },
-];
+# ④ الرندر
+npx remotion render FilmPlan out/myfilm.mp4 \
+  --props=plans/myfilm.json --crf=20 --concurrency=6
+
+# ⑤ المراجعة بالعين
+python scripts/qa_film.py out/myfilm.mp4
 ```
 
-### المرحلة 6: الفحص والرندر
-بوابة الفحص §5 → رندر → mux الصوت → تحقق.
+**مثال حقيقي جاهز:** `plans/strong120.json` — 46 مشهداً، 121.5 ثانية،
+35% موشن جرافيك، إيقاع موجي (انحراف 1.22s)، صوت −17.3 LUFS.
+
+### المراحل الأربع (التفاصيل في `workspace/`)
+
+| # | المرحلة | المخرج | البوابة |
+|---|---|---|---|
+| ① | الفكرة + النيتش | `work/01-idea.json` | 5 اختبارات + 3 بدائل |
+| ② | السكربت (نص الراوي فقط) | `work/02-script.txt` | قراءة بصوت + مدة ±15% |
+| ③ | الصوت + الأوقات | `public/vo.wav` + `work/03-timing.json` | نسخ عكسي يطابق السكربت |
+| ④ | الصور + بناء الخطة | `plans/x.json` | `check_plan.py` |
+| ⑤ | الصوت الكامل | `public/mix_x.wav` | `build_audio.py` ← −17 LUFS |
+
+### البهارات العشر — من قياس المرجع
+1. كلمة حمراء `#E01B1B` بخط سفلي في كل كرت قانون (`*كلمة*`)
+2. كرت كلمة واحدة 2–4 ثوانٍ، 150–200px
+3. عدّ تنازلي 3-2-1 قبل قاعدة محورية
+4. موجة صوتية + بورتريه دائري — توقيع القناة، مرة واحدة
+5. إيقاع موجي: 8–10ث هدوء ثم 3 مشاهد في 6ث
+6. معالجة موحّدة: `saturate(.25) contrast(1.12) brightness(.85) sepia(.18)`
+7. صوت −17 LUFS، مو −14
+8. «لكن» كل 5.3/1000 كلمة — انقلاب كل 60–90ث
+9. القاعدة الثالثة = 33% من الزمن، الباقي درع
+10. 30–35% كروت، 25–30% لقطات، 25–30% صور، 7% أسود
+
+### الطريقة القديمة (v5 وما قبلها) — للصيانة فقط
+كومبوزيشن بـReact: `const SHOTS: Shot[] = [...]` ثم `npx remotion render Film120`.
+لا تبدأ فيلماً جديداً بهذه الطريقة.
 
 ---
 

@@ -1,5 +1,7 @@
 import React from "react";
 import { Composition } from "remotion";
+import { FilmPlan, planMeta, type Plan, type FilmPlanProps } from "./FilmPlan";
+import demoPlan from "../plans/demo.json";
 import { Film, DURATION } from "./Film";
 import { Film20, DURATION20 } from "./Film20";
 import { Film30, DURATION30 } from "./Film30";
@@ -31,5 +33,15 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Film180v4" component={Film180v4} durationInFrames={DURATION180V4} fps={60} width={1920} height={1080} />
     <Composition id="Film180v5" component={Film180v5} defaultProps={{ lang: "ar" }} durationInFrames={DURATION180V5} fps={60} width={1920} height={1080} />
     <Composition id="Film120" component={Film120} defaultProps={{ lang: "ar" }} durationInFrames={DURATION120} fps={60} width={1920} height={1080} />
+
+    {/* The generic engine: renders any plans/*.json with the full visual grammar. */}
+    <Composition
+      id="FilmPlan"
+      component={FilmPlan}
+      defaultProps={{ plan: demoPlan as unknown as Plan } as FilmPlanProps}
+      calculateMetadata={planMeta}
+      durationInFrames={1800}
+      fps={60} width={1920} height={1080}
+    />
   </>
 );

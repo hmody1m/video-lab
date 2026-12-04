@@ -12,9 +12,21 @@ from collections import Counter
 STRICT = "--strict" in sys.argv
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MAP_CSV = os.path.join(ROOT, "docs", "asset-map.csv")
-SRC_CANDIDATES = [f for f in os.listdir(os.path.join(ROOT, "src"))
-                  if f.startswith("Film180v") and f.endswith(".tsx")]
-SRC = os.path.join(ROOT, "src", sorted(SRC_CANDIDATES)[-1]) if SRC_CANDIDATES else None
+# optional: --film Film120 uses docs/asset-map-120.csv and src/Film120.tsx
+FILM = None
+for i, a in enumerate(sys.argv):
+    if a == "--film" and i + 1 < len(sys.argv):
+        FILM = sys.argv[i + 1]
+if FILM:
+    MAP_CSV = os.path.join(ROOT, "docs", f"asset-map-{FILM.replace('Film','')}.csv")
+if FILM:
+    SRC = os.path.join(ROOT, "src", FILM + ".tsx")
+    if not os.path.exists(SRC):
+        print(f"no such composition: {SRC}"); sys.exit(2)
+else:
+    SRC_CANDIDATES = [f for f in os.listdir(os.path.join(ROOT, "src"))
+                      if f.startswith("Film180v") and f.endswith(".tsx")]
+    SRC = os.path.join(ROOT, "src", sorted(SRC_CANDIDATES)[-1]) if SRC_CANDIDATES else None
 
 BANNED_REASONS = ("generic", "similar", "mood", "atmosphere", "feeling", "vibe",
                   "عشوائي", "مشابه", "عامة", "جو")
@@ -56,7 +68,7 @@ else:
     code = open(SRC, encoding="utf-8").read()
     used = re.findall(r'src:\s*"([^"]+)"', code)
 
-    m = re.search(r"PORTRAITS\s*=\s*new Set\(\[(.*?)\]\)", code, re.S)
+    m = re.search(r"PORTRAITS\s*=\s*new Set(?:<[^>]*>)?\(\s*\[(.*?)\]\s*\)", code, re.S)
     declared_portraits = set(re.findall(r'"([^"]+)"', m.group(1))) if m else set()
 
     # every still must exist on disk

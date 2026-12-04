@@ -47,3 +47,28 @@ public/power/versailles_drone.webm
 *.jpg
 !docs/**/*.jpg
 !public/**/*.jpg
+
+# intermediate voice fragments (the joined track is public/vo*.wav, already ignored)
+assets*/
+!assets/*.json
+
+# one-off scraping / patching scripts that live at the root
+/power/
+/preview_log*.txt
+/final_log.txt
+/seg_cato*.mp4
+/preview_v2.mp4
+/shotmap.py
+/deliver_v2.py
+/gen_v2.py
+/check_assets.py
+/assemble120.py
+/heygen_strong120.py
+/body.json
+/ref.json
+
+# workspace intermediates: the contract and the plans are tracked, the
+# per-film working files are not
+workspace/work/
+public/mix_*.wav
+out/

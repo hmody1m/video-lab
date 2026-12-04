@@ -1,0 +1,402 @@
+{
+ "meta": {
+  "title": "كيف تصبح شخصًا أقوى — مبني بالخطة",
+  "lang": "ar",
+  "fps": 60,
+  "total": 121.46
+ },
+ "voice": "vo120.wav",
+ "beats": [
+  {
+   "from": 0,
+   "to": 2.5,
+   "type": "card",
+   "size": 58,
+   "text": "كيف تصبح شخصًا *أقوى*"
+  },
+  {
+   "from": 2.5,
+   "to": 4.6,
+   "type": "object",
+   "asset": "power/blacksmith_forge.jpg",
+   "name": "الصمت",
+   "role": "ليس صوتًا عاليًا",
+   "bright": 0.8,
+   "panX": 8,
+   "source_url": "https://commons.wikimedia.org/wiki/File:Blacksmith_working.jpg",
+   "reason": "الجملة تقول القوة ليست صوتًا عاليًا؛ المطرقة تعلو على السندان بلا كلام"
+  },
+  {
+   "from": 4.6,
+   "to": 7.05,
+   "type": "video",
+   "asset": "clips/meditation.mp4",
+   "startFrom": 0.4,
+   "bright": 0.8,
+   "source_url": "https://coverr.co/videos/meditation",
+   "reason": "الجملة عن السكوت مع القدرة على الكلام؛ رجل صامت في تأمل"
+  },
+  {
+   "from": 7.05,
+   "to": 9.2,
+   "type": "video",
+   "asset": "clips/smoke.mp4",
+   "startFrom": 0.4,
+   "bright": 0.7,
+   "source_url": "https://coverr.co/videos/smoke",
+   "reason": "الجملة عن الخلط بين القسوة والقوة؛ الدخان هو أصل الإبهام"
+  },
+  {
+   "from": 9.2,
+   "to": 11.26,
+   "type": "card",
+   "size": 76,
+   "text": "القسوة ≠ القوة"
+  },
+  {
+   "from": 11.26,
+   "to": 13.6,
+   "type": "video",
+   "asset": "clips/fire_close.mp4",
+   "startFrom": 0.3,
+   "bright": 0.75,
+   "source_url": "https://coverr.co/videos/fire",
+   "reason": "الجملة تقول القسوة خوف؛ النار المقرّبة صورة الخوف نفسه"
+  },
+  {
+   "from": 13.6,
+   "to": 16.36,
+   "type": "video",
+   "asset": "clips/ocean.mp4",
+   "startFrom": 0.4,
+   "bright": 0.8,
+   "source_url": "https://coverr.co/videos/ocean",
+   "reason": "الجملة تقول القوة أمان؛ المحيط الواسع هو الأمان اللي ما ينكسر"
+  },
+  {
+   "from": 16.36,
+   "to": 18.4,
+   "type": "video",
+   "asset": "clips/man_alone.mp4",
+   "startFrom": 0.4,
+   "bright": 0.78,
+   "source_url": "https://coverr.co/videos/man-alone",
+   "reason": "الجملة عن كل قوي انكسر وما حكى لأحد؛ رجل وحده في العتمة"
+  },
+  {
+   "from": 18.4,
+   "to": 20.73,
+   "type": "still",
+   "asset": "paint/prison_piranesi.jpg",
+   "bright": 0.8,
+   "source_url": "https://commons.wikimedia.org/wiki/File:Piranesi-16013.jpg",
+   "reason": "الجملة عن الكسر؛ لوحة سجن بيرانيزي هي أقوى تصوير للانكسار",
+   "lift": 1.45
+  },
+  {
+   "from": 20.73,
+   "to": 22.5,
+   "type": "video",
+   "asset": "clips/athlete_track.mp4",
+   "startFrom": 0.6,
+   "bright": 0.8,
+   "source_url": "https://coverr.co/videos/athlete-running",
+   "reason": "الجملة عن الوقوف مرة ثانية؛ العدّاء على المضمار هو الوقوف نفسه"
+  },
+  {
+   "from": 22.5,
+   "to": 24.52,
+   "type": "card",
+   "size": 80,
+   "text": "لكن الفرق *واحد*"
+  },
+  {
+   "from": 24.52,
+   "to": 26.55,
+   "type": "countdown",
+   "reveal": "القاعدة *الأولى*"
+  },
+  {
+   "from": 26.55,
+   "to": 27.92,
+   "type": "card",
+   "size": 62,
+   "text": "اوقف *تشرح* نفسك"
+  },
+  {
+   "from": 27.92,
+   "to": 32.48,
+   "type": "still",
+   "asset": "power/chess_closeup.jpg",
+   "bright": 0.84,
+   "source_url": "https://commons.wikimedia.org/wiki/File:Chess_board_1.jpg",
+   "reason": "الجملة عن التبرير ومنح الخصم حق الحكم؛ رقعة الشطرنج هي الحكم نفسه"
+  },
+  {
+   "from": 32.48,
+   "to": 34.6,
+   "type": "video",
+   "asset": "clips/stone_wall.mp4",
+   "startFrom": 0.4,
+   "bright": 0.78,
+   "source_url": "https://coverr.co/videos/stone-wall",
+   "reason": "الجملة عن ترك الباب مفتوحًا وعدم الإعادة؛ جدار صلب لا يكرر شيئًا"
+  },
+  {
+   "from": 34.6,
+   "to": 37.32,
+   "type": "card",
+   "size": 68,
+   "text": "قُلها مرة… *ولا تعيد*"
+  },
+  {
+   "from": 37.32,
+   "to": 39.0,
+   "type": "card",
+   "size": 62,
+   "text": "**القاعدة الثانية**\nاتقن *شيءًا واحدًا خارقًا*"
+  },
+  {
+   "from": 39.0,
+   "to": 41.11,
+   "type": "card",
+   "size": 66,
+   "text": "اتقن *شيءًا واحدًا خارقًا*"
+  },
+  {
+   "from": 41.11,
+   "to": 45.91,
+   "type": "still",
+   "asset": "power/blacksmith_forge.jpg",
+   "bright": 0.86,
+   "source_url": "https://commons.wikimedia.org/wiki/File:Blacksmith_working.jpg",
+   "reason": "الجملة عن شيء واحد يستشيره الناس فيه؛ الحداد هو من يُستشار في معدنه"
+  },
+  {
+   "from": 45.91,
+   "to": 50.67,
+   "type": "still",
+   "asset": "paint/scholar.jpg",
+   "bright": 0.82,
+   "source_url": "https://commons.wikimedia.org/wiki/File:Rembrandt_-_The_Philosopher_in_Meditation.jpg",
+   "reason": "الجملة تذكر اليابانيين وشوكونين؛ عالم يعمل على شيء واحد سنين"
+  },
+  {
+   "from": 50.67,
+   "to": 53.0,
+   "type": "video",
+   "asset": "clips/weightlifting.mp4",
+   "startFrom": 0.4,
+   "bright": 0.8,
+   "source_url": "https://coverr.co/videos/weightlifting",
+   "reason": "الجملة عن الإتقان كسلطة وحيدة في عالم سريع؛ الوزن لا يُرفع بالسرعة"
+  },
+  {
+   "from": 53.0,
+   "to": 55.01,
+   "type": "still",
+   "asset": "archive/astrolabe.jpg",
+   "bright": 0.8,
+   "source_url": "https://commons.wikimedia.org/wiki/File:Astrolabe-Persian-18C.jpg",
+   "reason": "الجملة عن الإتقان في عالم سريع؛ الإسطرلاب أداة دقيقة لا تُتقن بسرعة"
+  },
+  {
+   "from": 55.01,
+   "to": 57.0,
+   "type": "card",
+   "size": 62,
+   "text": "القاعدة الثالثة\nتحمّل المسؤولية أولًا"
+  },
+  {
+   "from": 57.0,
+   "to": 59.39,
+   "type": "card",
+   "size": 66,
+   "text": "تحمّل *المسؤولية* قبل ما يطلبها أحد"
+  },
+  {
+   "from": 59.39,
+   "to": 61.6,
+   "type": "word",
+   "word": "أنا",
+   "tone": "red",
+   "size": 210
+  },
+  {
+   "from": 61.6,
+   "to": 63.94,
+   "type": "card",
+   "size": 78,
+   "text": "أنا *السبب*"
+  },
+  {
+   "from": 63.94,
+   "to": 68.87,
+   "type": "video",
+   "asset": "clips/statue.mp4",
+   "startFrom": 0.4,
+   "bright": 0.8,
+   "source_url": "https://coverr.co/videos/statue",
+   "reason": "الجملة تقول هذا ليس ذلًا؛ التمثال قائم لا ينحني"
+  },
+  {
+   "from": 68.87,
+   "to": 71.0,
+   "type": "card",
+   "size": 62,
+   "text": "القاعدة الرابعة\nاصمت حين ينتظرون ردّ فعل"
+  },
+  {
+   "from": 71.0,
+   "to": 73.42,
+   "type": "video",
+   "asset": "clips/candle.mp4",
+   "startFrom": 0.4,
+   "bright": 0.72,
+   "source_url": "https://coverr.co/videos/candle",
+   "reason": "الجملة عن الصمت وقت انتظار رد الفعل؛ الشمعة لا ترد على من ينفخ"
+  },
+  {
+   "from": 73.42,
+   "to": 75.6,
+   "type": "card",
+   "size": 72,
+   "text": "الصمت لا يعطي *وعودًا*"
+  },
+  {
+   "from": 75.6,
+   "to": 83.28,
+   "type": "video",
+   "asset": "clips/crowd.mp4",
+   "startFrom": 0.4,
+   "bright": 0.75,
+   "source_url": "https://coverr.co/videos/crowd",
+   "reason": "الجملة عن اللي يتكلم كثير وسلاحه في ميدان مفتوح؛ الزحام هو الميدان المفتوح"
+  },
+  {
+   "from": 83.28,
+   "to": 85.4,
+   "type": "card",
+   "size": 62,
+   "text": "القاعدة الخامسة\nلا تحكِ وجعك للجميع"
+  },
+  {
+   "from": 85.4,
+   "to": 88.38,
+   "type": "still",
+   "asset": "paint/carthage_ruins_paint.jpg",
+   "bright": 0.8,
+   "source_url": "https://commons.wikimedia.org/wiki/File:Carthage_ruins.jpg",
+   "reason": "الجملة عن الآلام التي لا تُحكى للجميع؛ أطلال مدينة اختفت",
+   "lift": 1.45
+  },
+  {
+   "from": 88.38,
+   "to": 90.6,
+   "type": "video",
+   "asset": "clips/street_night.mp4",
+   "startFrom": 0.4,
+   "bright": 0.75,
+   "source_url": "https://coverr.co/videos/street-night",
+   "reason": "الجملة تقول الناس لا تحس بوجعك؛ شارع مزدحم بالمنصرفين"
+  },
+  {
+   "from": 90.6,
+   "to": 92.97,
+   "type": "video",
+   "asset": "clips/drone_city.mp4",
+   "startFrom": 0.4,
+   "bright": 0.75,
+   "source_url": "https://coverr.co/videos/drone-city",
+   "reason": "الجملة تقول الناس تبحث عن تسلية؛ المدينة كلها تنظر لشيء آخر"
+  },
+  {
+   "from": 92.97,
+   "to": 94.3,
+   "type": "card",
+   "size": 70,
+   "text": "القصة التي تعيدها"
+  },
+  {
+   "from": 94.3,
+   "to": 97.36,
+   "type": "still",
+   "asset": "paint/forum_ruins.jpg",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Forum_Romanum.jpg",
+   "reason": "الجملة عن تكرار القصة وإعادة الأطلال؛ نفس المكان المهدوم"
+  },
+  {
+   "from": 97.36,
+   "to": 99.2,
+   "type": "card",
+   "size": 62,
+   "text": "القاعدة السادسة\nابنِ جسمك"
+  },
+  {
+   "from": 99.2,
+   "to": 105.15,
+   "type": "video",
+   "asset": "clips/running.mp4",
+   "startFrom": 0.4,
+   "bright": 0.8,
+   "source_url": "https://coverr.co/videos/running",
+   "reason": "الجملة عن الجسم الذي يتحمل المشقة؛ الجري هو التحمل"
+  },
+  {
+   "from": 105.15,
+   "to": 107.4,
+   "type": "card",
+   "size": 62,
+   "text": "القاعدة السابعة\nاختر معاركك"
+  },
+  {
+   "from": 107.4,
+   "to": 110.59,
+   "type": "still",
+   "asset": "power/chess_closeup.jpg",
+   "bright": 0.85,
+   "source_url": "https://commons.wikimedia.org/wiki/File:Chess_board_1.jpg",
+   "reason": "الجملة عن اختيار المعركة التي تُربح؛ الرقعة هي المكان الذي تُختار فيه"
+  },
+  {
+   "from": 110.59,
+   "to": 113.0,
+   "type": "waveform",
+   "portrait": "power/napoleon_portrait.jpg",
+   "caption": "اصمت — اتقن — تحمّل"
+  },
+  {
+   "from": 113.0,
+   "to": 115.27,
+   "type": "card",
+   "size": 70,
+   "text": "اصمت — اتقن — *تحمّل*"
+  },
+  {
+   "from": 115.27,
+   "to": 117.6,
+   "type": "video",
+   "asset": "clips/drone_mountain.mp4",
+   "startFrom": 0.4,
+   "bright": 0.78,
+   "source_url": "https://coverr.co/videos/drone-mountain",
+   "reason": "الجملة تقول القوة تُبنى في الأيام التي ما شافك فيها أحد؛ جبل وحده"
+  },
+  {
+   "from": 117.6,
+   "to": 119.4,
+   "type": "video",
+   "asset": "clips/fireplace.mp4",
+   "startFrom": 0.4,
+   "bright": 0.72,
+   "source_url": "https://coverr.co/videos/fireplace",
+   "reason": "الجملة عن البناء الطويل في الخفاء؛ النار الصغيرة الهادئة"
+  },
+  {
+   "from": 119.4,
+   "to": 121.46,
+   "type": "black"
+  }
+ ],
+ "audio": "mix_strong120.wav"
+}

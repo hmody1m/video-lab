@@ -1,0 +1,81 @@
+{
+  "meta": {
+    "title": "Demo — كل أنواع المشاهد السبعة",
+    "lang": "ar",
+    "fps": 60,
+    "total": 30
+  },
+  "voice": null,
+  "beats": [
+    {
+      "from": 0, "to": 3.5, "type": "card", "size": 52,
+      "text": "قواعد العرض البصري — *عرض حي*"
+    },
+
+    {
+      "from": 3.5, "to": 8.5, "type": "person",
+      "asset": "power/napoleon_portrait.jpg",
+      "name": "نابليون بونابرت",
+      "role": "إمبراطور فرنسا",
+      "dates": "NAPOLEON · 1769–1821",
+      "namePos": "bl", "bright": 0.92,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Jacques-Louis_David_-_Napoleon_Crossing_the_Alps_-_Malmaison2.jpg",
+      "reason": "اسم نابليون مذكور وحده بلا فعل؛ الصورة له شخصياً من 1800، كاملة بلا قص"
+    },
+
+    {
+      "from": 8.5, "to": 13.0, "type": "date_place",
+      "asset": "power/hall_mirrors.jpg",
+      "value": "1809",
+      "place": "قصر شونبرون",
+      "city": "فيينا",
+      "bright": 0.86,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Schloss_Sch%C3%B6nbrunn_2011.jpg",
+      "reason": "الجملة تذكر 1809 واسم القصر؛ هذه صورة القصر نفسه في فيينا"
+    },
+
+    {
+      "from": 13.0, "to": 18.0, "type": "person_corner",
+      "asset": "library/chess.jpg",
+      "corner": {
+        "asset": "archive/fouquet.jpg",
+        "name": "بنجامين فرانكلين",
+        "role": "مخترع",
+        "dates": "FRANKLIN · 1706–1790"
+      },
+      "bright": 0.84,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Chess_Set_2.jpg",
+      "reason": "الصورة الرئيسية للعبة الشطرنج، وفرانكلين مذكور كمثال جانبي في البطاقة"
+    },
+
+    {
+      "from": 18.0, "to": 22.5, "type": "object",
+      "asset": "archive/chess_board.jpg",
+      "name": "الرجل الآلي التركي",
+      "role": "آلة شطرنج",
+      "dates": "1770",
+      "namePos": "bl", "bright": 0.9,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Racknitz_-_The_Turk_3.jpg",
+      "reason": "الاسم لآلة لا لإنسان؛ هذه الصورة الأصلية للآلة عام 1789"
+    },
+
+    {
+      "from": 22.5, "to": 26.5, "type": "action",
+      "asset": "power/napoleon_portrait.jpg",
+      "text": "نقلة *غلط*",
+      "size": 68, "bright": 0.86,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Jacques-Louis_David_-_Napoleon_Crossing_the_Alps_-_Malmaison2.jpg",
+      "reason": "الجملة تنسب فعلاً لنابليون؛ الصورة له والنص يوضح الفعل فوقها"
+    },
+
+    {
+      "from": 26.5, "to": 30.0, "type": "source",
+      "asset": "archive/ancient_map_world.jpg",
+      "text": "المصدر: *ويكيبيديا*",
+      "url": "wikipedia.org",
+      "highlight": { "x": 0.12, "y": 0.30, "w": 0.42, "h": 0.14 },
+      "source_url": "https://commons.wikimedia.org/wiki/File:Al-Idrisi_world_map.jpg",
+      "reason": "الجملة تقتبس من مصدر؛ هذه لقطة للمصدر مع تحديد النص المقتبس"
+    }
+  ]
+}

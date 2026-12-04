@@ -10,14 +10,27 @@
 
 ```bash
 npm install
-
-# معاينة
 npx remotion studio
+```
 
-# رندر
+### الطريقة الجديدة (v6) — تكتب خطة، لا كود
+
+```bash
+python scripts/check_plan.py plans/myfilm.json --timing workspace/work/03-timing.json
+python scripts/build_audio.py plans/myfilm.json --out public/mix_myfilm.wav
+npx remotion render FilmPlan out/myfilm.mp4 --props=plans/myfilm.json --crf=20 --concurrency=6
+```
+
+**اقرأ [`workspace/WORKSPACE.md`](workspace/WORKSPACE.md)** — العقد الكامل:
+المراحل الخمس، الأنواع الاثنا عشر للمشاهد، والبهارات العشر المقيسة من المرجع.
+
+مثال جاهز: [`plans/strong120.json`](plans/strong120.json) — 46 مشهداً، 121.5ث.
+
+### الطريقة القديمة — كومبوزيشن React (v5 وما قبل)
+
+```bash
 npx remotion render Film180v5 out.mp4 --crf=20 --concurrency=6
 
-# صوت
 ffmpeg -i out.mp4 -i public/vo180.wav -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac \
   -b:a 192k -af "loudnorm=I=-17:TP=-1.5" -shortest final.mp4
 ```
@@ -34,7 +47,8 @@ ffmpeg -i final.mp4 -c:v libx264 -crf 20 -pix_fmt yuv420p \
 
 | الملف | المحتوى |
 |---|---|
-| **[HANDOFF.md](HANDOFF.md)** | **اقرأ هذا أولاً** — كل ما تحتاجه لبناء فيديو |
+| **[workspace/WORKSPACE.md](workspace/WORKSPACE.md)** | **اقرأ هذا أولاً** — عقد الإنتاج: 5 مراحل + 12 نوع مشهد + 10 بهارات |
+| **[HANDOFF.md](HANDOFF.md)** | خريطة المشروع الكاملة والأوامر |
 | **[docs/ASSET-PROTOCOL.md](docs/ASSET-PROTOCOL.md)** | **إلزامي** — كيف تبحث عن الصورة الصحيحة |
 | [docs/STUDY-FULL.md](docs/STUDY-FULL.md) | الدراسة الكاملة (25 قسماً) |
 | [docs/MATCH-RULES.md](docs/MATCH-RULES.md) | قواعد مطابقة الصورة للكلام |
@@ -109,14 +123,20 @@ npx remotion render Film120 out.mp4 --props='{"lang":"fr"}'
 ## الأدوات
 
 ```bash
-python scripts/check_match.py                      # يفرض بروتوكول المطابقة (يفشل الرندر)
+python scripts/check_plan.py plans/x.json --timing work/03-timing.json
+                                              # ★ يفرض 14 قاعدة على الخطة (يفشل الرندر)
+python scripts/build_audio.py plans/x.json --out public/mix_x.wav
+                                              # ★ موسيقى + whoosh + تطبيع −17 LUFS
+python scripts/make_timing.py --vo-json src/vo120.json --assembler heygen_strong120.py \
+    --voice vo120.wav                         # يبني work/03-timing.json من فيلم موجود
+python scripts/check_match.py                 # بروتوكول المطابقة للأفلام القديمة
 python scripts/check_assets.py src/Film180v5.tsx   # شيت أصول قبل الرندر
-python scripts/qa_film.py out/final.mp4            # شيت إطارات بعد الرندر
-python scripts/fetch_coverr.py                     # لقطات سينمائية مجانية
-python scripts/fetch_archive.py                    # أرشيف ملك عام
-python scripts/fetch_stills.py                     # صور Commons
-python scripts/profile_reference.py <video>        # بروفايل بصري لمرجع
-python scripts/pair_reference.py <id>              # ربط نص↔صورة لمرجع
+python scripts/qa_film.py out/final.mp4       # شيت إطارات بعد الرندر
+python scripts/fetch_coverr.py                # لقطات سينمائية مجانية
+python scripts/fetch_archive.py               # أرشيف ملك عام
+python scripts/fetch_stills.py                # صور Commons
+python scripts/profile_reference.py <video>   # بروفايل بصري لمرجع
+python scripts/pair_reference.py <id>         # ربط نص↔صورة لمرجع
 ```
 
 ---
